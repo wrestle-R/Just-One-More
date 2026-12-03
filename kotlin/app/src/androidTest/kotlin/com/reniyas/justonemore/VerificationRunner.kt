@@ -356,10 +356,10 @@ class VerificationRunner : Instrumentation() {
         check(!AppUpdater.isNewerVersion("v0.5.0", "0.5.0"))
         check(!AppUpdater.isNewerVersion("0.4.0", "0.5.0"))
         check(!AppUpdater.isNewerVersion("invalid", "0.5.0"))
-        check(AppUpdater.isSafeDownloadUrl("https://github.com/Reniyas717/Just-One-More/releases/download/v0.5.0/just-one-more.apk"))
+        check(AppUpdater.isSafeDownloadUrl("https://github.com/wrestle-R/Just-One-More/releases/download/v0.5.0/just-one-more-usage-0.5.0.apk"))
         check(AppUpdater.isSafeDownloadUrl("https://objects.githubusercontent.com/github-production-release-asset-2e65be/example.apk"))
-        check(!AppUpdater.isSafeDownloadUrl("http://github.com/Reniyas717/Just-One-More/releases/download/v0.5.0/just-one-more.apk"))
-        check(!AppUpdater.isSafeDownloadUrl("https://evil.example.com/just-one-more.apk"))
+        check(!AppUpdater.isSafeDownloadUrl("http://github.com/wrestle-R/Just-One-More/releases/download/v0.5.0/just-one-more-usage-0.5.0.apk"))
+        check(!AppUpdater.isSafeDownloadUrl("https://evil.example.com/just-one-more-usage-0.5.0.apk"))
 
         val usageHash = "a".repeat(64)
         val fullHash = "b".repeat(64)
@@ -368,17 +368,17 @@ class VerificationRunner : Instrumentation() {
               "tag_name": "v0.5.0",
               "draft": false,
               "prerelease": false,
-              "body": "### Changes\n\n- Added auto-updates.\n\n### APK SHA-256\n\n- `just-one-more.apk`: `$usageHash`",
+              "body": "### Changes\n\n- Added auto-updates.\n\n### APK SHA-256\n\n- `just-one-more-usage-0.5.0.apk`: `$usageHash`",
               "assets": [
                 {
-                  "name": "just-one-more.apk",
-                  "browser_download_url": "https://github.com/Reniyas717/Just-One-More/releases/download/v0.5.0/just-one-more.apk",
+                  "name": "just-one-more-usage-0.5.0.apk",
+                  "browser_download_url": "https://github.com/wrestle-R/Just-One-More/releases/download/v0.5.0/just-one-more-usage-0.5.0.apk",
                   "size": 2500000,
                   "digest": "sha256:$usageHash"
                 },
                 {
-                  "name": "just-one-more-full.apk",
-                  "browser_download_url": "https://github.com/Reniyas717/Just-One-More/releases/download/v0.5.0/just-one-more-full.apk",
+                  "name": "just-one-more-full-0.5.0.apk",
+                  "browser_download_url": "https://github.com/wrestle-R/Just-One-More/releases/download/v0.5.0/just-one-more-full-0.5.0.apk",
                   "size": 2600000,
                   "digest": "sha256:$fullHash"
                 }
@@ -387,10 +387,10 @@ class VerificationRunner : Instrumentation() {
         """.trimIndent()
         val usageRelease = AppUpdater.parseRelease(json, feedTracking = false)
         check(usageRelease != null && usageRelease.version == "0.5.0" && usageRelease.sha256 == usageHash)
-        check(usageRelease.downloadUrl.endsWith("/just-one-more.apk") && usageRelease.notes == "### Changes\n\n- Added auto-updates.")
+        check(usageRelease.downloadUrl.endsWith("/just-one-more-usage-0.5.0.apk") && usageRelease.notes == "### Changes\n\n- Added auto-updates.")
         val fullRelease = AppUpdater.parseRelease(json, feedTracking = true)
         check(fullRelease != null && fullRelease.version == "0.5.0" && fullRelease.sha256 == fullHash)
-        check(fullRelease.downloadUrl.endsWith("/just-one-more-full.apk"))
+        check(fullRelease.downloadUrl.endsWith("/just-one-more-full-0.5.0.apk"))
     }
 
     private fun migrate(legacyVersion: Int) {

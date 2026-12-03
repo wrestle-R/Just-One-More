@@ -30,7 +30,7 @@ internal sealed class UpdateCheckResult {
 }
 
 internal object AppUpdater {
-    private const val RELEASES_API = "https://api.github.com/repos/Reniyas717/Just-One-More/releases/latest"
+    private const val RELEASES_API = "https://api.github.com/repos/wrestle-R/Just-One-More/releases/latest"
     private const val PREFS = "updates"
     private const val KEY_ETAG = "etag"
     private const val KEY_LAST_CHECK = "last_check_ms"
@@ -244,7 +244,8 @@ internal object AppUpdater {
         val version = normalizeVersion(tag)
         if (version.isEmpty()) return null
         val body = root.optString("body", "")
-        val assetName = if (feedTracking) "just-one-more-full.apk" else "just-one-more.apk"
+        val edition = if (feedTracking) "full" else "usage"
+        val assetName = "just-one-more-$edition-$version.apk"
         val assets = root.optJSONArray("assets") ?: return null
         for (i in 0 until assets.length()) {
             val asset = assets.optJSONObject(i) ?: continue
@@ -280,7 +281,7 @@ internal object AppUpdater {
 
     fun isSafeDownloadUrl(url: String): Boolean {
         val lower = url.lowercase(Locale.ROOT)
-        return lower.startsWith("https://github.com/reniyas717/just-one-more/releases/download/") ||
+        return lower.startsWith("https://github.com/wrestle-r/just-one-more/releases/download/") ||
             lower.startsWith("https://objects.githubusercontent.com/")
     }
 

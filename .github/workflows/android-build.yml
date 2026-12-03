@@ -2,7 +2,7 @@ name: Android build
 
 on:
   push:
-    branches: [main, scrolls-and-personal-admin-ui]
+    branches: [main, scrolls-and-personal-admin-ui, 'release/**']
   pull_request:
     branches: [main]
   workflow_dispatch:

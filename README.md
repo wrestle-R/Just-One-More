@@ -3,11 +3,7 @@
   <h1>Just One More</h1>
   <p>Zero-dependency Android screen-time, short-form feed counter, daily cap enforcer, and private friend leaderboard.</p>
   <p>
-    <a href="https://github.com/Reniyas717/Just-One-More/releases/latest/download/just-one-more.apk"><strong>Download Usage Edition</strong></a>
-    &nbsp;&middot;&nbsp;
-    <a href="https://github.com/Reniyas717/Just-One-More/releases/latest/download/just-one-more-full.apk"><strong>Download Full Edition</strong></a>
-    &nbsp;&middot;&nbsp;
-    <a href="https://github.com/Reniyas717/Just-One-More/releases/latest"><strong>Latest Release &amp; SHA-256</strong></a>
+    <a href="https://github.com/wrestle-R/Just-One-More/releases/latest"><strong>Download APKs &amp; SHA-256</strong></a>
   </p>
 </div>
 

@@ -24,14 +24,17 @@ android {
         applicationId = "com.reniyas.justonemore"
         minSdk = 29
         targetSdk = 36
-        versionCode = 25
-        versionName = "0.9.3"
+        versionCode = 26
+        versionName = "0.10.0"
         testInstrumentationRunner = "com.reniyas.justonemore.VerificationRunner"
         buildConfigField("String", "SUPABASE_URL", buildConfigString("SUPABASE_URL"))
         buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString("SUPABASE_ANON_KEY"))
     }
 
     buildTypes {
+        release {
+            applicationIdSuffix = ".fork"
+        }
         debug {
             if (providers.gradleProperty("sideBySide").isPresent) applicationIdSuffix = ".debug"
         }
